@@ -1,0 +1,64 @@
+{
+  "model": "XGBoost",
+  "cv_pr_auc": 0.668,
+  "cv_roc_auc": 0.848,
+  "input_columns": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges",
+    "tenure_group",
+    "num_addons",
+    "autopay"
+  ],
+  "best_params": {
+    "model__colsample_bytree": 0.6488351818802693,
+    "model__learning_rate": 0.059881697330776494,
+    "model__max_depth": 2,
+    "model__min_child_weight": 1,
+    "model__n_estimators": 476,
+    "model__reg_lambda": 6.829211084872261,
+    "model__subsample": 0.6002081507981263
+  },
+  "threshold": 0.61,
+  "test_roc_auc": 0.846,
+  "test_pr_auc": 0.6642,
+  "business_assumptions": {
+    "offer_cost": 500,
+    "churn_loss": 5000,
+    "save_rate": 0.3
+  },
+  "bands": {
+    "medium_min": 0.37,
+    "high_min": 0.61,
+    "observed": {
+      "Low": {
+        "churn_rate": 0.06676136363636363,
+        "share": 0.49964513839602553
+      },
+      "Medium": {
+        "churn_rate": 0.2584745762711864,
+        "share": 0.16749467707594037
+      },
+      "High": {
+        "churn_rate": 0.5671641791044776,
+        "share": 0.33286018452803406
+      }
+    }
+  }
+}
