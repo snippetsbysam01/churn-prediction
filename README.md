@@ -2,7 +2,7 @@
 
 Predict which telecom customers are likely to leave, explain why, and estimate the money a retention campaign could save. Built as a full pipeline: SQL analysis, EDA, leakage-safe preprocessing, model comparison and tuning, cost-based threshold selection, SHAP explainability, and a deployed Streamlit app.
 
-**Live demo:** [paste your Streamlit link here]
+**Live demo:** https://churn-prediction-im7isxzxersyqhrnvkicm7.streamlit.app/
 
 ## Problem
 
@@ -54,7 +54,12 @@ IBM Telco Customer Churn sample dataset: 7,043 customers, 21 columns, about 26% 
 
 ## Model comparison (5-fold CV on the training set)
 
-[Paste your results table here, from `reports/model_comparison_cv.csv`.]
+[model,roc_auc,pr_auc,recall,precision,f1,accuracy,pr_auc_std
+Dummy (always 'No churn'),0.5,0.265,0.0,0.0,0.0,0.735,0.0
+Logistic Regression,0.846,0.664,0.798,0.517,0.628,0.749,0.013
+Random Forest,0.845,0.657,0.766,0.541,0.634,0.766,0.022
+XGBoost,0.842,0.662,0.781,0.533,0.634,0.76,0.019
+]
 
 Takeaways:
 - The Dummy baseline reaches about 73% accuracy but 0% recall, which is why accuracy is not the headline metric.
@@ -109,14 +114,14 @@ churn-prediction/
 ## How to run
 
 ```bash
-git clone https://github.com/[your-username]/churn-prediction.git
+git clone https://github.com/snippetsbysam01/churn-prediction.git
 cd churn-prediction
 python -m venv venv
 venv\Scripts\activate          # Windows (use: source venv/bin/activate on Mac/Linux)
 pip install -r requirements-dev.txt
 ```
 
-Run the notebooks in order (`00_load_to_sql` through `08_app_assets`). Notebook 03 regenerates `data/processed/` and notebook 00 regenerates `data/churn.db`, since both are git-ignored. Then:
+Run the notebooks in order (`01_sql_analysis` through `08_app_assets`). Notebook 03 regenerates `data/processed/` and notebook 00 regenerates `data/churn.db`, since both are git-ignored. Then:
 
 ```bash
 streamlit run app/streamlit_app.py
