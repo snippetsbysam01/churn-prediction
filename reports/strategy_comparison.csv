@@ -1,0 +1,4 @@
+strategy,customers_contacted,churners_reached,net_benefit_₹,net_benefit_per_1000_customers_₹
+Do nothing,0,0,0.0,0.0
+Contact everyone,1409,374,-143500.0,-101845.0
+Model (threshold 0.61),469,266,164500.0,116749.0
